@@ -49,15 +49,30 @@ export function calculateEstadisticas(reports = []) {
   // =========================
   // REPORTES
   // =========================
-  const mensualCount = countBy(
-    reports,
-    r => {
-      const d = new Date(r.fechaHora);
-      return isNaN(d)
-        ? null
-        : d.toLocaleString("es-MX", { month: "short" });
-    }
-  );
+  // Agrupación cronológica (Año-Mes)
+  const mensualRaw = reports.reduce((acc, r) => {
+    const d = new Date(r.fechaHora);
+    if (isNaN(d.getTime())) return acc;
+    // Clave ordenable: YYYY-MM
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    acc[key] = (acc[key] || 0) + 1;
+    return acc;
+  }, {});
+
+  // Ordenamos cronológicamente
+  const sortedKeys = Object.keys(mensualRaw).sort();
+
+  // Generamos labels legibles (Ej: "Ene 25") y valores
+  const mensualLabels = sortedKeys.map((key) => {
+    const [year, month] = key.split('-');
+    const date = new Date(parseInt(year), parseInt(month) - 1);
+    const monthName = date.toLocaleString("es-MX", { month: "short" });
+    const yearShort = date.getFullYear().toString().slice(-2);
+    // Capitalizar mes
+    return `${monthName.charAt(0).toUpperCase() + monthName.slice(1)} ${yearShort}`;
+  });
+
+  const mensualValues = sortedKeys.map((key) => mensualRaw[key]);
 
   const trasladoCount = {
     Sí: reports.filter(r => r.trasladoAceptado).length,
@@ -143,8 +158,8 @@ export function calculateEstadisticas(reports = []) {
 
     reportes: {
       mensual: {
-        labels: Object.keys(mensualCount),
-        values: Object.values(mensualCount),
+        labels: mensualLabels,
+        values: mensualValues,
       },
       traslado: {
         labels: ["Sí", "No"],
@@ -190,8 +205,8 @@ export function calculateEstadisticas(reports = []) {
 
     kpis: {
       tendencia: {
-        labels: Object.keys(mensualCount),
-        values: Object.values(mensualCount),
+        labels: mensualLabels,
+        values: mensualValues,
       },
     },
   };
