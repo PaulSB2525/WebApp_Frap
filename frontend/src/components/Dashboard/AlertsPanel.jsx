@@ -7,11 +7,11 @@ export default function AlertsPanel({ criticos, porcentajeTraslado }) {
   
         <div className="card-body">
           {criticos > 0 && (
-            <p className="mb-1">⚠️ {criticos} pacientes críticos registrados</p>
+            <p className="mb-1">{criticos} pacientes críticos registrados</p>
           )}
   
           {porcentajeTraslado > 60 && (
-            <p className="mb-1">🚨 Alta tasa de traslados</p>
+            <p className="mb-1">Alta tasa de traslados</p>
           )}
   
           {criticos === 0 && porcentajeTraslado <= 60 && (

@@ -44,7 +44,7 @@ const LUGARES = [
               className="btn btn-outline-secondary w-100 text-start"
               data-bs-toggle="dropdown"
             >
-              📍 {filters.lugar || "Localización"}
+              {filters.lugar || "Localización"}
             </button>
   
             <div
@@ -86,7 +86,7 @@ const LUGARES = [
           </div>
         </div>
 
-        {/* 👤 Género */}
+        {/* Género */}
         <div className="col-md-4">
         <select
             className="form-select"
@@ -101,7 +101,7 @@ const LUGARES = [
         </select>
         </div>
 
-        {/* 🚑 Traslado */}
+        {/* Traslado */}
         <div className="col-md-4">
         <select
             className="form-select"
