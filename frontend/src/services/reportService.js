@@ -1,5 +1,4 @@
 const API_URL = "https://actual-issn-asus-universal.trycloudflare.com";
-//No compartir
 
 // =========================
 // NORMALIZADOR DE REPORTES
