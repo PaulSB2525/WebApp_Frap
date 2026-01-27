@@ -1,4 +1,4 @@
-const API_URL = "https://instantly-programming-bottom-karl.trycloudflare.com";
+const API_URL = "https://actual-issn-asus-universal.trycloudflare.com";
 
 // =========================
 // NORMALIZADOR DE REPORTES
