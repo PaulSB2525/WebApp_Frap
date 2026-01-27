@@ -152,7 +152,7 @@ export default function PacientesCharts({ pacientes, reportes }) {
   }
 
   return (
-    <div className="row">
+    <div className="row g-4">
       {/* Pie Chart: Género */}
       <div className="col-lg-6">
         <div className="card mb-4 shadow border-0 rounded-4 h-100">
