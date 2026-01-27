@@ -1,0 +1,170 @@
+/* Custom Styles for Mas Bosque Manu */
+
+:root {
+  --primary-color: #2E7D32; /* Forest Green */
+  --secondary-color: #81C784; /* Light Green */
+  --accent-color: #FFC107; /* Amber */
+  --bg-color: #F4F6F8; /* Light Grey Background */
+  --text-color: #333;
+  --sidebar-bg: #1B5E20; /* Darker Green for Sidebar */
+  --sidebar-text: #E8F5E9;
+  --navbar-bg: #2E7D32;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+}
+
+/* Navbar */
+.sb-topnav {
+  background-color: var(--navbar-bg) !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff !important;
+}
+
+/* Sidebar */
+.sb-sidenav-dark {
+  background-color: var(--sidebar-bg) !important;
+  color: var(--sidebar-text) !important;
+}
+
+.sb-sidenav-dark .sb-sidenav-menu .nav-link {
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: all 0.3s ease;
+}
+
+.sb-sidenav-dark .sb-sidenav-menu .nav-link:hover {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-left: 4px solid var(--accent-color);
+}
+
+.sb-sidenav-dark .sb-sidenav-menu .sb-sidenav-menu-heading {
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+}
+
+.card-header {
+  background-color: #fff;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+  color: var(--primary-color);
+}
+
+/* Dashboard Cards */
+.card.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.card.bg-danger {
+  background-color: #D32F2F !important; /* Material Red */
+}
+
+.card.bg-warning {
+  background-color: #FFA000 !important; /* Material Amber Dark */
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+  background-color: #1B5E20;
+  border-color: #1B5E20;
+}
+
+.btn-outline-primary {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+/* Tables */
+.table-hover tbody tr:hover {
+  background-color: rgba(46, 125, 50, 0.05);
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  font-weight: 600;
+  background-color: #fff;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* Alerts Panel */
+.alert-warning {
+  background-color: #FFF8E1;
+  border-color: #FFE082;
+  color: #5D4037;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--sidebar-bg);
+  font-weight: 600;
+}
+
+.text-muted {
+  color: #757575 !important;
+}
+
+/* Badges */
+.badge.bg-primary {
+  background-color: var(--secondary-color) !important;
+  color: #1B5E20;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
