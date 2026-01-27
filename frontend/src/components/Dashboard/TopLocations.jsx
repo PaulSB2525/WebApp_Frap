@@ -13,7 +13,7 @@ export default function TopLocations({ reports }) {
     return (
       <div className="card mb-4">
         <div className="card-header fw-semibold">
-          📍 Lugares con más atenciones
+          Lugares con más atenciones
         </div>
   
         <ul className="list-group list-group-flush">
