@@ -1,6 +1,15 @@
 import BarChart from "../Charts/BarChart";
 import PieChart from "../Charts/PieChart";
 
+const ANATOMY_COLORS = [
+  "#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0", "#9966FF",
+  "#FF9F40", "#C9CBCF", "#E7E9ED", "#71B37C", "#EC932F",
+  "#255F85", "#AC3E31", "#484848", "#DBAE58", "#202020",
+  "#88CCEE", "#CC6677", "#DDCC77", "#117733", "#332288",
+  "#AA4499", "#44AA99", "#999933", "#882255", "#661100",
+  "#6699CC"
+];
+
 export default function LesionesCharts({ data }) {
   if (
     !data?.frecuentes?.labels?.length ||
@@ -32,6 +41,7 @@ export default function LesionesCharts({ data }) {
             <PieChart
               labels={data.anatomia.labels}
               data={data.anatomia.values}
+              colors={ANATOMY_COLORS}
               height={320}
             />
           </div>

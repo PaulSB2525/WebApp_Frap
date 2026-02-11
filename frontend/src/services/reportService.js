@@ -1,5 +1,4 @@
-const API_URL = "https://actual-issn-asus-universal.trycloudflare.com";
-
+const API_URL = "https://daughter-subscriber-craft-clubs.trycloudflare.com";
 // =========================
 // NORMALIZADOR DE REPORTES
 // =========================
