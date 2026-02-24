@@ -8,6 +8,8 @@ import Dashboard from "./pages/Dashboard";
 import Busquedas from "./pages/Busquedas";
 import Estadisticas from "./pages/Estadisticas";
 import ReportDetail from "./pages/ReportDetail";
+import Paramedics from "./pages/Paramedics";
+import Inventory from "./pages/Inventory";
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -27,6 +29,8 @@ function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/busquedas" element={<Busquedas />} />
               <Route path="/estadisticas" element={<Estadisticas />} />
+              <Route path="/paramedicos" element={<Paramedics />} />
+              <Route path="/inventario" element={<Inventory />} />
               <Route path="/reporte/:id" element={<ReportDetail />} />
             </Routes>
           </main>

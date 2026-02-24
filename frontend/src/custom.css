@@ -1,24 +1,28 @@
-/* Custom Styles for Mas Bosque Manu - Sober & Professional Theme */
+/* Custom Styles for Mas Bosque Manu - Forest Tech Theme */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Sober Palette */
-  --primary-color: #34495E; /* Wet Asphalt */
-  --secondary-color: #95A5A6; /* Concrete */
-  --accent-color: #3498DB; /* Peter River */
-  --success-color: #27AE60; /* Nephritis */
-  --warning-color: #F39C12; /* Orange */
-  --danger-color: #C0392B; /* Pomegranate */
+  /* Forest Tech Palette */
+  --primary-color: #2C3E50; /* Midnight Blue */
+  --secondary-color: #7F8C8D; /* Asbestos */
+  --accent-color: #27AE60; /* Nephritis (Forest Green) */
+  --highlight-color: #2980B9; /* Belize Hole (Tech Blue) */
 
-  --bg-color: #F4F6F9; /* Very Light Blue-Grey */
-  --text-color: #2C3E50; /* Midnight Blue */
-  --text-muted: #7F8C8D;
+  --success-color: #27AE60;
+  --warning-color: #F39C12;
+  --danger-color: #C0392B;
+  --info-color: #3498DB;
 
-  --sidebar-bg: #2C3E50;
-  --sidebar-text: #ECF0F1;
-  --navbar-bg: #FFFFFF; /* White Navbar for cleaner look */
-  --navbar-text: #2C3E50;
+  --bg-color: #F4F6F9; /* Light Gray */
+  --card-bg: #FFFFFF;
+  --text-color: #2C3E50;
+  --text-muted: #95A5A6;
+
+  --sidebar-bg: #1A252F; /* Darker Midnight */
+  --sidebar-text: #BDC3C7;
+  --navbar-bg: #FFFFFF;
+  --navbar-border: #E0E0E0;
 }
 
 body {
@@ -32,15 +36,17 @@ body {
 /* Navbar */
 .sb-topnav {
   background-color: var(--navbar-bg) !important;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  border-bottom: 1px solid var(--navbar-border);
+  height: 60px;
 }
 
 .sb-topnav .navbar-brand {
   font-weight: 700;
   letter-spacing: -0.5px;
-  color: var(--primary-color) !important;
-  font-size: 1.25rem;
+  color: var(--accent-color) !important; /* Forest Green Brand */
+  font-size: 1.35rem;
+  padding-left: 1rem;
 }
 
 .sb-topnav .btn-link {
@@ -55,77 +61,87 @@ body {
 .sb-sidenav-dark {
   background-color: var(--sidebar-bg) !important;
   color: var(--sidebar-text) !important;
-  box-shadow: 2px 0 5px rgba(0,0,0,0.03);
+  box-shadow: 2px 0 10px rgba(0,0,0,0.05);
 }
 
 .sb-sidenav-dark .sb-sidenav-menu .nav-link {
-  color: rgba(236, 240, 241, 0.7) !important;
+  color: var(--sidebar-text) !important;
   font-weight: 500;
-  padding: 0.85rem 1.5rem;
+  padding: 0.9rem 1.5rem;
   transition: all 0.2s ease-in-out;
+  border-left: 3px solid transparent;
 }
 
 .sb-sidenav-dark .sb-sidenav-menu .nav-link:hover {
   color: #fff !important;
   background-color: rgba(255, 255, 255, 0.05);
-  padding-left: 1.75rem; /* Subtle movement */
+  padding-left: 1.75rem;
 }
 
 .sb-sidenav-dark .sb-sidenav-menu .nav-link.active {
   color: #fff !important;
-  background-color: rgba(52, 152, 219, 0.15); /* Tint of accent */
+  background-color: rgba(39, 174, 96, 0.15); /* Tint of Forest Green */
   border-left: 3px solid var(--accent-color);
 }
 
 .sb-sidenav-dark .sb-sidenav-menu .sb-sidenav-menu-heading {
-  color: rgba(236, 240, 241, 0.4) !important;
-  font-size: 0.7rem;
+  color: rgba(189, 195, 199, 0.5) !important;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
   margin-top: 1.5rem;
+}
+
+.sb-sidenav-dark .sb-sidenav-footer {
+  background-color: rgba(0,0,0,0.2) !important;
 }
 
 /* Cards */
 .card {
-  border: 1px solid rgba(0,0,0,0.04);
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-  background-color: #fff;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+  background-color: var(--card-bg);
   margin-bottom: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
-  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-  border-color: rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.05);
 }
 
 .card-header {
   background-color: transparent;
   border-bottom: 1px solid rgba(0,0,0,0.05);
   font-weight: 600;
-  padding: 1rem 1.25rem;
+  padding: 1.25rem 1.5rem;
   color: var(--primary-color);
   display: flex;
   align-items: center;
 }
 
 .card-header i {
-  color: var(--text-muted);
+  color: var(--accent-color); /* Icons in header are green */
   margin-right: 0.75rem;
+  font-size: 1.1em;
 }
 
 /* Dashboard Stat Cards */
-/* Override specific background utilities if they conflict */
-.bg-primary { background-color: var(--accent-color) !important; }
-.bg-danger { background-color: var(--danger-color) !important; }
-.bg-warning { background-color: var(--warning-color) !important; }
-.bg-success { background-color: var(--success-color) !important; }
-.bg-info { background-color: #34495E !important; }
+.card.bg-primary { background: linear-gradient(135deg, #3498DB, #2980B9) !important; }
+.card.bg-success { background: linear-gradient(135deg, #2ECC71, #27AE60) !important; }
+.card.bg-warning { background: linear-gradient(135deg, #F1C40F, #F39C12) !important; }
+.card.bg-danger { background: linear-gradient(135deg, #E74C3C, #C0392B) !important; }
 
-.card.bg-primary, .card.bg-danger, .card.bg-warning, .card.bg-success, .card.bg-info {
-  border: none;
+.card[class*="bg-"] {
   color: white !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card[class*="bg-"] .card-footer {
+  background-color: rgba(0,0,0,0.1) !important;
+  border-top: none;
 }
 
 /* Buttons */
@@ -134,36 +150,41 @@ body {
   font-weight: 500;
   padding: 0.5rem 1rem;
   transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
 .btn-primary {
-  background-color: var(--accent-color) !important;
-  border-color: var(--accent-color) !important;
+  background-color: var(--highlight-color) !important;
+  border-color: var(--highlight-color) !important;
 }
 
 .btn-primary:hover {
-  background-color: #2980B9 !important;
-  border-color: #2980B9 !important;
+  background-color: #2471A3 !important; /* Darker Blue */
+  transform: translateY(-1px);
 }
 
-.btn-outline-primary {
-  color: var(--accent-color) !important;
-  border-color: var(--accent-color) !important;
-}
-
-.btn-outline-primary:hover {
+.btn-success {
   background-color: var(--accent-color) !important;
   border-color: var(--accent-color) !important;
-  color: #fff !important;
+}
+
+.btn-outline-secondary {
+  border-color: var(--secondary-color);
+  color: var(--secondary-color);
+}
+.btn-outline-secondary:hover {
+  background-color: var(--secondary-color);
+  color: white;
 }
 
 /* Tables */
 .table {
   color: var(--text-color);
+  margin-bottom: 0;
 }
 
 .table-hover tbody tr:hover {
-  background-color: rgba(52, 152, 219, 0.03);
+  background-color: rgba(39, 174, 96, 0.03);
 }
 
 .table thead th {
@@ -173,21 +194,14 @@ body {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  background-color: #fff;
+  padding: 1rem 0.75rem;
+  background-color: #F8F9FA;
 }
 
 .table td {
   vertical-align: middle;
   border-top: 1px solid #F4F6F9;
   padding: 1rem 0.75rem;
-}
-
-/* Alerts Panel */
-.alert-warning {
-  background-color: #FFF3E0;
-  border-color: #FFE0B2;
-  color: #E65100;
-  border-radius: 8px;
 }
 
 /* Typography */
@@ -197,54 +211,22 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.5px;
 }
 
-h1 { font-size: 1.75rem; margin-bottom: 1.5rem; }
+h1 { font-size: 2rem; margin-bottom: 1.5rem; }
 
-.text-muted {
-  color: var(--text-muted) !important;
+/* Breadcrumb */
+.breadcrumb {
+  background-color: transparent;
+  padding: 0;
+  margin-bottom: 2rem;
+}
+.breadcrumb-item.active {
+  color: var(--text-muted);
 }
 
 /* Badges */
 .badge {
   font-weight: 600;
   padding: 0.5em 0.8em;
-  border-radius: 4px;
-}
-
-.badge.bg-primary {
-  background-color: rgba(52, 152, 219, 0.15) !important;
-  color: var(--accent-color) !important;
-}
-
-.badge.bg-success {
-  background-color: rgba(39, 174, 96, 0.15) !important;
-  color: var(--success-color) !important;
-}
-
-.badge.bg-warning {
-  background-color: rgba(243, 156, 18, 0.15) !important;
-  color: var(--warning-color) !important;
-}
-
-.badge.bg-danger {
-  background-color: rgba(192, 57, 43, 0.15) !important;
-  color: var(--danger-color) !important;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #BDC3C7;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #95A5A6;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
 }

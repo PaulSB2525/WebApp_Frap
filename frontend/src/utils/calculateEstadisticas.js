@@ -1,3 +1,24 @@
+/**
+ * @typedef {Object} Reporte
+ * @property {number} id - Identificador único del reporte
+ * @property {string|Date} fechaHora - Fecha y hora del accidente
+ * @property {Object} paciente - Información del paciente
+ * @property {string} paciente.genero - Género del paciente
+ * @property {number} paciente.edad - Edad del paciente
+ * @property {Object} unidad - Información de la unidad de rescate
+ * @property {string} unidad.operador - Nombre del operador
+ * @property {string} lugar - Ubicación del incidente
+ * @property {boolean} trasladoAceptado - Si se realizó traslado
+ * @property {string[]} lesiones - Lista de lesiones reportadas
+ * @property {Object[]} insumos - Lista de insumos utilizados
+ * @property {string[]} regionesAfectadas - Partes del cuerpo afectadas
+ */
+
+/**
+ * Calcula estadísticas agregadas a partir de una lista de reportes.
+ * @param {Reporte[]} reports - Array de reportes normalizados
+ * @returns {Object} Objeto con las estadísticas calculadas para los gráficos
+ */
 export function calculateEstadisticas(reports = []) {
 
   const countBy = (arr, keyFn) =>
