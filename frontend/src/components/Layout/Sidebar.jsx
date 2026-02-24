@@ -32,6 +32,22 @@ export default function Sidebar() {
               Estadisticas
             </Link>
 
+            <div className="sb-sidenav-menu-heading">Gestión</div>
+
+            <Link className="nav-link" to="/paramedicos">
+              <div className="sb-nav-link-icon">
+                <i className="fas fa-user-nurse"></i>
+              </div>
+              Paramédicos
+            </Link>
+
+            <Link className="nav-link" to="/inventario">
+              <div className="sb-nav-link-icon">
+                <i className="fas fa-boxes"></i>
+              </div>
+              Inventario
+            </Link>
+
           </div>
         </div>
       </nav>

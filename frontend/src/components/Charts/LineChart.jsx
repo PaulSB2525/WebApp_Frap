@@ -24,8 +24,8 @@ export default function LineChart({
   labels,
   data,
   label = "Tendencia",
-  borderColor = "rgba(75, 192, 192, 1)",
-  backgroundColor = "rgba(75, 192, 192, 0.2)",
+  borderColor = "#27AE60", // Forest Green
+  backgroundColor = "rgba(39, 174, 96, 0.1)", // Light Forest Green
   height = 300,
 }) {
   const chartData = {
@@ -37,18 +37,52 @@ export default function LineChart({
         borderColor,
         backgroundColor,
         fill: true,
-        tension: 0.4,
+        tension: 0.4, // Smooth curves
         pointRadius: 4,
+        pointBackgroundColor: "#fff",
+        pointBorderColor: borderColor,
+        pointBorderWidth: 2,
+        pointHoverRadius: 6,
       },
     ],
   };
 
   const options = {
+    responsive: true,
     maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false,
+      },
+      tooltip: {
+        backgroundColor: "rgba(44, 62, 80, 0.9)",
+        intersect: false,
+      },
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        grid: {
+          color: "rgba(0, 0, 0, 0.05)",
+          drawBorder: false,
+        },
+        ticks: {
+          color: "#7F8C8D",
+        },
+      },
+      x: {
+        grid: {
+          display: false,
+        },
+        ticks: {
+          color: "#7F8C8D",
+        },
+      },
+    },
   };
 
   return (
-    <div style={{ height }}>
+    <div style={{ height, position: "relative" }}>
       <Line data={chartData} options={options} />
     </div>
   );

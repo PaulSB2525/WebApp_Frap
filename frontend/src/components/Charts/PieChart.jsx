@@ -14,11 +14,14 @@ export default function PieChart({
   data,
   title,
   colors = [
-    "#36A2EB",
-    "#FF6384",
-    "#FFCE56",
-    "#4BC0C0",
-    "#9966FF",
+    "#3498DB", // Blue
+    "#2ECC71", // Green
+    "#E74C3C", // Red
+    "#F1C40F", // Yellow
+    "#9B59B6", // Purple
+    "#34495E", // Dark Blue
+    "#1ABC9C", // Teal
+    "#E67E22", // Orange
   ],
   height = 300,
 }) {
@@ -28,25 +31,38 @@ export default function PieChart({
       {
         data,
         backgroundColor: colors,
+        borderWidth: 2,
+        borderColor: "#ffffff",
       },
     ],
   };
 
   const options = {
+    responsive: true,
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: "bottom",
+        position: "right",
+        labels: {
+          usePointStyle: true,
+          boxWidth: 10,
+          font: {
+            size: 11,
+          },
+          color: "#7F8C8D",
+        },
       },
       title: {
         display: !!title,
         text: title,
+        color: "#2C3E50",
+        font: { size: 14, weight: "bold" },
       },
     },
   };
 
   return (
-    <div style={{ height }}>
+    <div style={{ height, position: "relative" }}>
       <Pie data={chartData} options={options} />
     </div>
   );

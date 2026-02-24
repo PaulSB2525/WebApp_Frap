@@ -1,0 +1,10 @@
+
+> webapp-frap@0.0.0 dev
+> vite
+
+
+  VITE v7.3.1  ready in 263 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+2:32:16 AM [vite] (client) hmr update /src/pages/Dashboard.jsx, /src/pages/Busquedas.jsx, /src/pages/Estadisticas.jsx, /src/pages/ReportDetail.jsx
